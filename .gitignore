@@ -11,3 +11,5 @@ public/uploads/*
 '@ | Set-Content .gitignore
 *.backup
 *.bak
+
+*-backup
