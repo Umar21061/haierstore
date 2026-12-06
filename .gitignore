@@ -9,3 +9,5 @@ public/uploads/*
 !public/uploads/.gitkeep
 *.tsbuildinfo
 '@ | Set-Content .gitignore
+*.backup
+*.bak
