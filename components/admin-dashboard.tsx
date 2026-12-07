@@ -69,7 +69,7 @@ const blank = {
   bestSeller: false,
   newArrival: false,
   warranty: "",
-  specifications: "{}",
+ specifications: "",
   uploadedUrls: [] as string[],
 };
 
@@ -888,15 +888,22 @@ function ProductModal({
           </label>
 
           <label className="span-two">
-            Specifications (JSON key/value)
-            <textarea
-              value={form.specifications || "{}"}
-              onChange={(e) =>
-                setForm({ ...form, specifications: e.target.value })
-              }
-              placeholder='{"Capacity":"1.5 Ton","Energy rating":"Inverter"}'
-            />
-          </label>
+  Product Specifications
+  <textarea
+    rows={7}
+    value={form.specifications || ""}
+    onChange={(e) =>
+      setForm({
+        ...form,
+        specifications: e.target.value,
+      })
+    }
+    placeholder={"Capacity: 1.5 Ton\nCooling Type: Inverter\nEnergy Rating: 5 Star\nColour: White\nWarranty: 10 Years"}
+  />
+  <small>
+    Enter each specification on a separate line.
+  </small>
+</label>
 
           <label className="check-label">
             <input

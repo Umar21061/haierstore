@@ -73,15 +73,6 @@ export async function POST(req: NextRequest) {
         ? body.specifications
         : JSON.stringify(body.specifications || {});
 
-    try {
-      JSON.parse(specifications);
-    } catch {
-      return NextResponse.json(
-        { error: "Specifications must contain valid JSON." },
-        { status: 400 }
-      );
-    }
-
     const product = await prisma.product.create({
       data: {
         name,
@@ -112,7 +103,10 @@ export async function POST(req: NextRequest) {
 
     if (error?.code === "P2002") {
       return NextResponse.json(
-        { error: "This model number already exists. Please use a different model number." },
+        {
+          error:
+            "This model number already exists. Please use a different model number.",
+        },
         { status: 409 }
       );
     }
