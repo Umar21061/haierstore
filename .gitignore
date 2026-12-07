@@ -13,3 +13,5 @@ public/uploads/*
 *.bak
 
 *-backup
+.vercel
+.env*
