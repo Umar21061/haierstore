@@ -10,7 +10,10 @@ type Context = {
 export async function PUT(req: NextRequest, { params }: Context) {
   try {
     if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
     const { id } = await params;
@@ -21,7 +24,10 @@ export async function PUT(req: NextRequest, { params }: Context) {
     });
 
     if (!existing) {
-      return NextResponse.json({ error: "Product not found." }, { status: 404 });
+      return NextResponse.json(
+        { error: "Product not found." },
+        { status: 404 }
+      );
     }
 
     const name = String(body.name ?? existing.name).trim();
@@ -75,7 +81,10 @@ export async function PUT(req: NextRequest, { params }: Context) {
           ? null
           : Number(body.compareAt);
 
-    if (compareAt !== null && (!Number.isFinite(compareAt) || compareAt < 0)) {
+    if (
+      compareAt !== null &&
+      (!Number.isFinite(compareAt) || compareAt < 0)
+    ) {
       return NextResponse.json(
         { error: "Enter a valid compare-at price." },
         { status: 400 }
@@ -88,9 +97,12 @@ export async function PUT(req: NextRequest, { params }: Context) {
         name,
         model,
         category,
-        description: String(body.description ?? existing.description),
+        description: String(
+          body.description ?? existing.description
+        ),
         price: Math.round(price),
-        compareAt: compareAt === null ? null : Math.round(compareAt),
+        compareAt:
+          compareAt === null ? null : Math.round(compareAt),
         image,
         stock,
         featured: body.featured ?? existing.featured,
@@ -126,32 +138,45 @@ export async function PUT(req: NextRequest, { params }: Context) {
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: Context) {
+export async function DELETE(
+  _req: NextRequest,
+  { params }: Context
+) {
   try {
     if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
     const { id } = await params;
 
     const product = await prisma.product.findUnique({
       where: { id },
+      select: { id: true },
     });
 
     if (!product) {
-      return NextResponse.json({ error: "Product not found." }, { status: 404 });
+      return NextResponse.json(
+        { error: "Product not found." },
+        { status: 404 }
+      );
     }
 
-    await prisma.product.update({
+    await prisma.product.delete({
       where: { id },
-      data: { active: false },
     });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      message: "Product permanently deleted.",
+    });
   } catch (error) {
     console.error("Admin product DELETE error:", error);
+
     return NextResponse.json(
-      { error: "Could not archive product." },
+      { error: "Could not permanently delete product." },
       { status: 500 }
     );
   }
