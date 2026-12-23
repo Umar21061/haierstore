@@ -1,4 +1,4 @@
-
+﻿
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
@@ -58,21 +58,15 @@ export async function PUT(req: NextRequest, { params }: Context) {
       );
     }
 
+    // Specifications now accept normal plain text.
+    // No JSON validation is required.
+    // If not submitted, existing specifications are preserved.
     const specifications =
-      body.specifications === undefined
-        ? existing.specifications
+      body.specifications === undefined || body.specifications === null
+        ? existing.specifications || ""
         : typeof body.specifications === "string"
           ? body.specifications
-          : JSON.stringify(body.specifications || {});
-
-    try {
-      JSON.parse(specifications);
-    } catch {
-      return NextResponse.json(
-        { error: "Specifications must contain valid JSON." },
-        { status: 400 }
-      );
-    }
+          : String(body.specifications);
 
     const compareAt =
       body.compareAt === undefined
