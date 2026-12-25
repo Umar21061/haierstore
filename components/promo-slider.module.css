@@ -1,0 +1,179 @@
+﻿.section {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 45px auto;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.slider {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #052b60;
+  box-shadow: 0 8px 24px rgba(5,59,133,.12);
+  touch-action: pan-y;
+  isolation: isolate;
+}
+
+.track {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  max-width: 100%;
+  transition: transform 0.7s ease-in-out;
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  display: block;
+  flex: 0 0 100% !important;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+}
+
+.slide img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  background: rgba(3,24,62,.55);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.arrow:hover {
+  background: #0878ff;
+}
+
+.left {
+  left: 14px;
+}
+
+.right {
+  right: 14px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: rgba(3,24,62,.35);
+  z-index: 5;
+}
+
+.dot,
+.activeDot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.65);
+  cursor: pointer;
+  transition: width .3s ease;
+}
+
+.activeDot {
+  width: 28px;
+  background: #ffffff;
+}
+
+.arrow:focus-visible,
+.dot:focus-visible,
+.activeDot:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    margin: 25px auto;
+  }
+
+  .slider {
+    border-radius: 8px;
+  }
+
+  .arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .left {
+    left: 5px;
+  }
+
+  .right {
+    right: 5px;
+  }
+
+  .dots {
+    bottom: 4px;
+    padding: 4px 8px;
+    gap: 5px;
+  }
+
+  .dot,
+  .activeDot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .activeDot {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}

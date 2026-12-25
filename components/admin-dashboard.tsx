@@ -15,11 +15,9 @@ import {
   ExternalLink,
   MessageSquare,
   ImagePlus,
-  Images,
   Star,
 } from "lucide-react";
 import {
-  AdminBannerManager,
   AdminReviewManager,
 } from "@/components/admin-content-managers";
 import { money } from "@/lib/money";
@@ -227,7 +225,6 @@ export default function AdminDashboard() {
           { id: "products", label: "Products", icon: Package },
           { id: "orders", label: "Orders", icon: ShoppingCart },
           { id: "enquiries", label: "Enquiries", icon: MessageSquare },
-          { id: "banners", label: "Banners", icon: Images },
           { id: "reviews", label: "Reviews", icon: Star },
         ].map((x) => (
           <button
@@ -263,8 +260,6 @@ export default function AdminDashboard() {
                     ? "Orders"
                     : tab === "enquiries"
                       ? "Enquiries"
-                      : tab === "banners"
-                        ? "Homepage banners"
                         : "Product reviews"}
             </h1>
           </div>
@@ -568,7 +563,6 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {tab === "banners" && <AdminBannerManager />}
         {tab === "reviews" && <AdminReviewManager />}
       </section>
 
